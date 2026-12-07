@@ -1,0 +1,112 @@
+
+:root {
+  --pink: #df94b2;
+  --light-pink: #fff3f8;
+  --text: #573d4a;
+  --muted: #b995a5;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--light-pink);
+  color: var(--text);
+  font-family: -apple-system, sans-serif;
+}
+
+.app {
+  max-width: 430px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 28px 22px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.logo span {
+  color: var(--pink);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+
+.bow {
+  font-size: 28px;
+}
+
+.panel {
+  background: var(--white);
+  border-radius: 28px;
+  padding: 25px 20px;
+  margin-top: 35px;
+  box-shadow: 0 15px 40px #dca4bd30;
+}
+
+.power {
+  width: 145px;
+  height: 145px;
+  margin: 28px auto;
+  border-radius: 50%;
+  border: 2px solid #edc0d2;
+  background: var(--light-pink);
+  display: grid;
+  place-items: center;
+  font-size: 52px;
+}
+
+button, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.connect {
+  width: 100%;
+  padding: 17px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--pink);
+  color: white;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.location {
+  margin: 25px 0;
+}
+
+select {
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  border: 1px solid #f1dce5;
+  border-radius: 14px;
+  background: white;
+  color: var(--text);
+}
+
+footer {
+  text-align: center;
+  margin-top: 30px;
+  color: var(--muted);
+  font-size: 11px;
+}
