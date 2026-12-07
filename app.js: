@@ -1,0 +1,30 @@
+
+async function loadServers() {
+  const response = await fetch("./servers.json");
+  const data = await response.json();
+
+  const selector = document.getElementById("country");
+
+  data.servers.forEach(server => {
+    const option = document.createElement("option");
+
+    option.value = server.id;
+    option.textContent =
+      `${server.flag} ${server.country} — ${server.city}`;
+
+    selector.appendChild(option);
+  });
+}
+
+function selectServer() {
+  const selector = document.getElementById("country");
+  const server = selector.options[selector.selectedIndex];
+
+  document.getElementById("description").textContent =
+    "Selected location: " + server.textContent;
+}
+
+loadServers().catch(() => {
+  document.getElementById("description").textContent =
+    "Unable to load server catalog";
+});
