@@ -1,0 +1,37 @@
+
+{
+  "servers": [
+    {
+      "id": "nl-01",
+      "country": "Netherlands",
+      "city": "Amsterdam",
+      "flag": "🇳🇱",
+      "protocol": "WireGuard",
+      "status": "planned"
+    },
+    {
+      "id": "de-01",
+      "country": "Germany",
+      "city": "Frankfurt",
+      "flag": "🇩🇪",
+      "protocol": "WireGuard",
+      "status": "planned"
+    },
+    {
+      "id": "fr-01",
+      "country": "France",
+      "city": "Paris",
+      "flag": "🇫🇷",
+      "protocol": "WireGuard",
+      "status": "planned"
+    },
+    {
+      "id": "jp-01",
+      "country": "Japan",
+      "city": "Tokyo",
+      "flag": "🇯🇵",
+      "protocol": "WireGuard",
+      "status": "planned"
+    }
+  ]
+}
