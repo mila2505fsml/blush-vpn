@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blush VPN — Settings</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.setting {
+  background:white;
+  padding:20px;
+  border-radius:18px;
+  margin:12px 0;
+}
+.setting p {
+  color:#b995a5;
+  font-size:12px;
+}
+</style>
+</head>
+<body>
+<main class="app">
+<header>
+  <div class="logo">blush <span>VPN.</span></div>
+  <div class="bow">🎀</div>
+</header>
+
+<h2>Settings</h2>
+
+<div class="setting">
+  <strong>♡ Appearance</strong>
+  <p>Soft pink theme</p>
+</div>
+
+<div class="setting">
+  <strong>♡ Privacy</strong>
+  <p>Privacy information and policies</p>
+</div>
+
+<div class="setting">
+  <strong>♡ About blush VPN</strong>
+  <p>Version 0.1.0</p>
+</div>
+
+<div class="setting">
+  <strong>♡ Connection status</strong>
+  <p>VPN tunnel not configured</p>
+</div>
+
+<footer>Made with love 🎀</footer>
+</main>
+</body>
+</html>
