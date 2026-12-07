@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blush VPN</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #fff7fa;
+  color: #573d4a;
+  font-family: -apple-system, sans-serif;
+}
+
+.app {
+  max-width: 430px;
+  margin: auto;
+  padding: 28px 23px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.logo span { color: #d98baa; }
+
+.bow { font-size: 28px; }
+
+.tagline {
+  color: #b995a5;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 6px;
+}
+
+.panel {
+  background: white;
+  border-radius: 30px;
+  padding: 28px 20px;
+  margin-top: 38px;
+  box-shadow: 0 15px 50px #dca4bd30;
+}
+
+.status {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #bd8da3;
+}
+
+.power {
+  width: 150px;
+  height: 150px;
+  border: 2px solid #edc0d2;
+  background: #fff6fa;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 30px auto;
+  font-size: 55px;
+}
+
+h2 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+p {
+  text-align: center;
+  color: #b995a5;
+  font-size: 13px;
+}
+
+button, select {
+  font: inherit;
+}
+
+.connect {
+  width: 100%;
+  border: none;
+  border-radius: 18px;
+  background: #df94b2;
+  color: white;
+  padding: 18px;
+  margin-top: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.location {
+  margin-top: 30px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #b995a5;
+}
+
+select {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #f1dce5;
+  border-radius: 15px;
+  margin-top: 12px;
+  background: white;
+  color: #573d4a;
+}
+
+footer {
+  text-align: center;
+  color: #bd9eac;
+  font-size: 11px;
+  margin-top: 30px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <div class="logo">blush <span>VPN.</span></div>
+      <div class="tagline">YOUR PRIVATE SPACE</div>
+    </div>
+    <div class="bow">🎀</div>
+  </header>
+
+  <main class="panel">
+    <div class="status">DEMO · NOT PROTECTED</div>
+    <div class="power">♡</div>
+
+    <h2>Welcome to blush</h2>
+    <p id="description">
+      Choose your preferred location
+    </p>
+
+    <div class="location">
+      SELECT LOCATION
+      <select id="country">
+        <option>🇳🇱 Netherlands</option>
+        <option>🇩🇪 Germany</option>
+        <option>🇫🇷 France</option>
+        <option>🇬🇧 United Kingdom</option>
+        <option>🇯🇵 Japan</option>
+      </select>
+    </div>
+
+    <button class="connect" onclick="demo()">
+      EXPLORE APP
+    </button>
+  </main>
+
+  <footer>
+    blush VPN · Made with ♡<br>
+    Demo interface — no VPN connection
+  </footer>
+</div>
+
+<script>
+function demo() {
+  const country =
+    document.getElementById("country").value;
+
+  document.getElementById("description").textContent =
+    "Selected location: " + country;
+}
+</script>
+</body>
+</html>
