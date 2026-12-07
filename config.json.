@@ -1,0 +1,1079 @@
+{
+  "burstObservatory" : {
+    "pingConfig" : {
+      "connectivity" : "http:\/\/ya.ru\/showcaptcha",
+      "destination" : "http:\/\/connectivitycheck.grimbirdhub.top\/health204",
+      "httpMethod" : "HEAD",
+      "interval" : "20s",
+      "sampling" : 3,
+      "timeout" : "3s"
+    },
+    "subjectSelector" : [
+      "russia",
+      "svoboda",
+      "nl",
+      "yt-wl",
+      "yt-nl"
+    ]
+  },
+  "dns" : {
+    "disableCache" : false,
+    "disableFallback" : false,
+    "disableFallbackIfMatch" : true,
+    "hosts" : {
+      "1.1.1.1" : "1.1.1.1",
+      "8.8.8.8" : "8.8.8.8",
+      "77.88.8.1" : "77.88.8.1",
+      "77.88.8.8" : "77.88.8.8",
+      "cloudflare-dns.com" : "1.1.1.1",
+      "common.dot.dns.yandex.net" : "77.88.8.8",
+      "dns.google" : "8.8.8.8"
+    },
+    "queryStrategy" : "UseIPv4",
+    "servers" : [
+      {
+        "address" : "https:\/\/common.dot.dns.yandex.net\/dns-query",
+        "domains" : [
+          "geosite:category-ru",
+          "geosite:vk",
+          "geosite:yandex",
+          "geosite:ok",
+          "domain:rutube.ru",
+          "domain:rtbcdn.ru",
+          "domain:rutubelist.ru",
+          "geosite:category-ru-whitelist"
+        ],
+        "tag" : "doh-yandex"
+      },
+      {
+        "address" : "https:\/\/dns.google\/dns-query",
+        "domains" : [
+          "geosite:youtube",
+          "geosite:google",
+          "geosite:telegram",
+          "domain:t.me",
+          "domain:telegram.org",
+          "domain:telegram.me",
+          "domain:telegra.ph",
+          "domain:telegram-cdn.org",
+          "domain:cdn-telegram.org",
+          "domain:tg.dev",
+          "domain:gvt1.com",
+          "domain:gvt2.com",
+          "domain:gvt3.com",
+          "domain:video.google.com",
+          "domain:youtubei.googleapis.com",
+          "domain:instagram.com",
+          "domain:cdninstagram.com",
+          "domain:facebook.com",
+          "domain:fbcdn.net",
+          "domain:whatsapp.com",
+          "domain:whatsapp.net",
+          "domain:threads.net",
+          "domain:threads.com",
+          "domain:meta.com"
+        ],
+        "tag" : "doh-google"
+      },
+      {
+        "address" : "77.88.8.8",
+        "tag" : "dou-yandex-main"
+      },
+      {
+        "address" : "77.88.8.1",
+        "tag" : "dou-yandex-secondary"
+      }
+    ]
+  },
+  "inbounds" : [
+    {
+      "listen" : "127.0.0.1",
+      "port" : 10808,
+      "protocol" : "socks",
+      "settings" : {
+        "auth" : "noauth",
+        "udp" : true
+      },
+      "sniffing" : {
+        "destOverride" : [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "enabled" : true,
+        "routeOnly" : false
+      },
+      "tag" : "socks"
+    },
+    {
+      "listen" : "127.0.0.1",
+      "port" : 10809,
+      "protocol" : "http",
+      "settings" : {
+        "allowTransparent" : false
+      },
+      "sniffing" : {
+        "destOverride" : [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "enabled" : true,
+        "routeOnly" : false
+      },
+      "tag" : "http"
+    },
+    {
+      "listen" : "127.0.0.1",
+      "port" : 10810,
+      "protocol" : "dokodemo-door",
+      "settings" : {
+        "followRedirect" : true,
+        "network" : "tcp,udp"
+      },
+      "tag" : "balancer-loop-in"
+    }
+  ],
+  "log" : {
+    "access" : "\/private\/var\/mobile\/Containers\/Shared\/AppGroup\/D9FF462E-3FB3-49DF-9822-E44AA0930BB0\/Library\/Application Support\/Xray\/logs\/access.log",
+    "dnsLog" : true,
+    "loglevel" : "Warning"
+  },
+  "meta" : {
+    "serverDescription" : "🔥 Автоматический выбор"
+  },
+  "outbounds" : [
+    {
+      "protocol" : "hysteria",
+      "settings" : {
+        "address" : "31.76.65.180",
+        "port" : 443,
+        "version" : 2
+      },
+      "streamSettings" : {
+        "finalmask" : {
+          "quicParams" : {
+            "congestion" : "bbr",
+            "initConnectionReceiveWindow" : 20971520,
+            "initStreamReceiveWindow" : 8388608,
+            "keepAlivePeriod" : 15,
+            "maxConnectionReceiveWindow" : 20971520,
+            "maxIdleTimeout" : 60,
+            "maxStreamReceiveWindow" : 8388608
+          },
+          "udp" : [
+            {
+              "settings" : {
+                "password" : "1GHRd8txBZI2WTjrvcMwFOPbnDAl6pJm"
+              },
+              "type" : "salamander"
+            }
+          ]
+        },
+        "hysteriaSettings" : {
+          "auth" : "2571510c-2f91-001f-b5f6-8f03893d1c51",
+          "version" : 2
+        },
+        "network" : "hysteria",
+        "security" : "tls",
+        "tlsSettings" : {
+          "alpn" : [
+            "h3"
+          ],
+          "enableSessionResumption" : false,
+          "fingerprint" : "qq",
+          "serverName" : "yt.cloudbird.top"
+        }
+      },
+      "tag" : "proxy"
+    },
+    {
+      "mux" : {
+        "concurrency" : 8,
+        "enabled" : true,
+        "xudpConcurrency" : 16,
+        "xudpProxyUDP443" : "reject"
+      },
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "node-nl1.nodegrimbird.top",
+            "port" : 8180,
+            "users" : [
+              {
+                "encryption" : "mlkem768x25519plus.native.1rtt.100-500-2000.90-100-500.80-0-500.NyShHNktkEC1c7dnGXJaT5AHyuSjA-FMC6mzKVpEYuUsrHDNc4FOv_C9ejfKx8iCvciiJpSuo0l2r6NwPFm5XKApJ7G1eYxTQHRbphllbqfH2NBLqmNq_KMV_wzH3kKF-QOdjYnGCCwq4mbKA3INBZiOqiJH6gaafnEPBjc6zaEDz9d19JtrNNpXu5oD4eAW__CCi8y-FuZqRZZgPJmuruZaCaWRZ1Q-OnM_LtLLAxkUigp6ikhsuPkwJbdCqjQ8L-HEmXF5B_ItEmTIrrFNmQlJT-XDAPFnHKS0SmIUbfkKMzdI5-CezjqyBciX2kh0dKkm0OciQSRpa2COYkQQGqOpNzYMNLGiMDqy5vOYy8XH2UihU3F1dPt_X4Z6Wxl5CyJ4DzkQOROxBDJjDMpSyVG11epi-2WTRcJgvTMSxLMH2Pdkv2q8fAMLY3qyCMcJwOhVrxe4i3p3WxHGQdTGMSmnkjuwDQmPBfbDhns2khsReyYnIKCBIvs2QLlt3xoeD-Ve3XmHQFQ89zxfeEa9pFmaavUAG9ZLi7SaedUhvvqvJ-JBcmHAlAQ244cyw0oqyLcCiYhwLUo1TVlU94RlaeAFx1wGzdfB0BajExprzUOPYDNgyri2L0ASvlgCWzhyuGU0MYnBEMjIm0GJi3KNjmMuRMmLb5YmMdc5zLtjvDpbUfVV6rlvm0VqmSEkAeJB42s9W7jPAEGeMYB5RJxnIWAT8NeUQ3o4trCVjeyaR0aD2rEUUOt1a0Uxc1e_c7bLR_PNdoiglDBUgAlqwuFTgEBygVItcBleUGtg8IZfHxQezaAy2mCdrYdhi7hXWseGKoHMjRO1DgxuVGddKFZOyUMqI0kedneZE6jMREFsGDkXJsql4GbLTGodB5zFH3Q6yXwJGPxeC3QNXrRcNmMErddYFcOREtVkBuicjES0hUBjkCy6gWtjA5xDdRo1U0RP1FEHUtuqtckQeTSjbUVxquyiDxZ09nuKZKiSKpbHIXPIf2h0YgSHjFVhx2JwafRkRoiiBuWLXGo2BHcvd-sDpqwyJGRy6KlWQLW084qe9_kKixYld0TA7fLANfDH_AA_7nkxwrKY4vo8kEir5caWuKbETXxb9IaqLRGeJ6FYfFOPbha8UrdUSkwHR7VhOGTFkGuqmtIAPmlXKXxLEvnGgikbC8ObvHeLo6s_MyuFy5ABqvS26Wuwhoxp8IN-OcJHfxKPFUiBE1ltXmjEu2x2A8yjwxQWbAQ-BbFobLI3BQKr3XUGSrtIIoeb-5E7wqFgVLugQIApEIykVMhJaBoN8uiixdi6cBmsyeAc0WITb6Qhg1V5rNl2zjsFZnhpZbdb-qSUhSpzBMbEjehnjaKPqZwyMSi983q1AGWqBOALVxFipAu88Cw5QrY3gUGnwvIsMoPOsneFaKWk8rbEqTMPWbxUI1FfJheWVOfKGNTG7RZThHCZrZCDHVEoJFm6P5dMBhy5VnYbnZU-7mAPxrM1PZE400PNPyEC0cG8FUwGxRqNYPPONqDMNspMQKXO-0ib-R4HE0iGNhUQazJojf_K8EjlaAlPHHmA0S9_tAz83tg",
+                "flow" : "",
+                "id" : "2571510c-2f91-03eb-b5f6-8f03893d1c51"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "httpupgradeSettings" : {
+          "headers" : {
+            "Accept-Language" : "en-US,en;q=0.9",
+            "Cache-Control" : "no-cache",
+            "Origin" : "https:\/\/nl.cloudbird.top",
+            "Pragma" : "no-cache",
+            "User-Agent" : "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/124.0.0.0 Safari\/537.36"
+          },
+          "host" : "nl.cloudbird.top",
+          "path" : "\/upgrade"
+        },
+        "network" : "httpupgrade",
+        "security" : "none"
+      },
+      "tag" : "nl"
+    },
+    {
+      "mux" : {
+        "concurrency" : 8,
+        "enabled" : true,
+        "xudpConcurrency" : 16,
+        "xudpProxyUDP443" : "reject"
+      },
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "node-nl11.nodegrimbird.top",
+            "port" : 8180,
+            "users" : [
+              {
+                "encryption" : "mlkem768x25519plus.native.1rtt.100-500-2000.90-100-500.80-0-500.NyShHNktkEC1c7dnGXJaT5AHyuSjA-FMC6mzKVpEYuUsrHDNc4FOv_C9ejfKx8iCvciiJpSuo0l2r6NwPFm5XKApJ7G1eYxTQHRbphllbqfH2NBLqmNq_KMV_wzH3kKF-QOdjYnGCCwq4mbKA3INBZiOqiJH6gaafnEPBjc6zaEDz9d19JtrNNpXu5oD4eAW__CCi8y-FuZqRZZgPJmuruZaCaWRZ1Q-OnM_LtLLAxkUigp6ikhsuPkwJbdCqjQ8L-HEmXF5B_ItEmTIrrFNmQlJT-XDAPFnHKS0SmIUbfkKMzdI5-CezjqyBciX2kh0dKkm0OciQSRpa2COYkQQGqOpNzYMNLGiMDqy5vOYy8XH2UihU3F1dPt_X4Z6Wxl5CyJ4DzkQOROxBDJjDMpSyVG11epi-2WTRcJgvTMSxLMH2Pdkv2q8fAMLY3qyCMcJwOhVrxe4i3p3WxHGQdTGMSmnkjuwDQmPBfbDhns2khsReyYnIKCBIvs2QLlt3xoeD-Ve3XmHQFQ89zxfeEa9pFmaavUAG9ZLi7SaedUhvvqvJ-JBcmHAlAQ244cyw0oqyLcCiYhwLUo1TVlU94RlaeAFx1wGzdfB0BajExprzUOPYDNgyri2L0ASvlgCWzhyuGU0MYnBEMjIm0GJi3KNjmMuRMmLb5YmMdc5zLtjvDpbUfVV6rlvm0VqmSEkAeJB42s9W7jPAEGeMYB5RJxnIWAT8NeUQ3o4trCVjeyaR0aD2rEUUOt1a0Uxc1e_c7bLR_PNdoiglDBUgAlqwuFTgEBygVItcBleUGtg8IZfHxQezaAy2mCdrYdhi7hXWseGKoHMjRO1DgxuVGddKFZOyUMqI0kedneZE6jMREFsGDkXJsql4GbLTGodB5zFH3Q6yXwJGPxeC3QNXrRcNmMErddYFcOREtVkBuicjES0hUBjkCy6gWtjA5xDdRo1U0RP1FEHUtuqtckQeTSjbUVxquyiDxZ09nuKZKiSKpbHIXPIf2h0YgSHjFVhx2JwafRkRoiiBuWLXGo2BHcvd-sDpqwyJGRy6KlWQLW084qe9_kKixYld0TA7fLANfDH_AA_7nkxwrKY4vo8kEir5caWuKbETXxb9IaqLRGeJ6FYfFOPbha8UrdUSkwHR7VhOGTFkGuqmtIAPmlXKXxLEvnGgikbC8ObvHeLo6s_MyuFy5ABqvS26Wuwhoxp8IN-OcJHfxKPFUiBE1ltXmjEu2x2A8yjwxQWbAQ-BbFobLI3BQKr3XUGSrtIIoeb-5E7wqFgVLugQIApEIykVMhJaBoN8uiixdi6cBmsyeAc0WITb6Qhg1V5rNl2zjsFZnhpZbdb-qSUhSpzBMbEjehnjaKPqZwyMSi983q1AGWqBOALVxFipAu88Cw5QrY3gUGnwvIsMoPOsneFaKWk8rbEqTMPWbxUI1FfJheWVOfKGNTG7RZThHCZrZCDHVEoJFm6P5dMBhy5VnYbnZU-7mAPxrM1PZE400PNPyEC0cG8FUwGxRqNYPPONqDMNspMQKXO-0ib-R4HE0iGNhUQazJojf_K8EjlaAlPHHmA0S9_tAz83tg",
+                "flow" : "",
+                "id" : "2571510c-2f91-03eb-b5f6-8f03893d1c51"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "httpupgradeSettings" : {
+          "headers" : {
+            "Accept-Language" : "en-US,en;q=0.9",
+            "Cache-Control" : "no-cache",
+            "Origin" : "https:\/\/nl.cloudbird.top",
+            "Pragma" : "no-cache",
+            "User-Agent" : "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/124.0.0.0 Safari\/537.36"
+          },
+          "host" : "nl.cloudbird.top",
+          "path" : "\/upgrade"
+        },
+        "network" : "httpupgrade",
+        "security" : "none"
+      },
+      "tag" : "nl-2"
+    },
+    {
+      "mux" : {
+        "concurrency" : 8,
+        "enabled" : true,
+        "xudpConcurrency" : 16,
+        "xudpProxyUDP443" : "reject"
+      },
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "lb.msk.nodegrimbird.top",
+            "port" : 443,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "",
+                "id" : "2571510c-2f91-49ac-b5f6-8f03893d1c51"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "network" : "tcp",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "UsIT-zjeviusx9Av1bItm6yZiZCW56J1P1zvoQAOpU0",
+          "serverName" : "max.ru",
+          "shortId" : "0123456789abcdef"
+        },
+        "security" : "reality",
+        "tcpSettings" : {
+
+        }
+      },
+      "tag" : "svoboda"
+    },
+    {
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "node-msk1.nodegrimbird.top",
+            "port" : 8443,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "",
+                "id" : "2571510c-2f91-49ac-b5f6-8f03893d1c51"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "grpcSettings" : {
+          "authority" : "",
+          "mode" : false,
+          "serviceName" : ""
+        },
+        "network" : "grpc",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "UsIT-zjeviusx9Av1bItm6yZiZCW56J1P1zvoQAOpU0",
+          "serverName" : "iv.kommersant.ru",
+          "shortId" : "0123456789abcdef"
+        },
+        "security" : "reality"
+      },
+      "tag" : "svoboda-2"
+    },
+    {
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "node-msk2.nodegrimbird.top",
+            "port" : 8443,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "",
+                "id" : "2571510c-2f91-49ac-b5f6-8f03893d1c51"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "grpcSettings" : {
+          "authority" : "",
+          "mode" : false,
+          "serviceName" : ""
+        },
+        "network" : "grpc",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "UsIT-zjeviusx9Av1bItm6yZiZCW56J1P1zvoQAOpU0",
+          "serverName" : "iv.kommersant.ru",
+          "shortId" : "0123456789abcdef"
+        },
+        "security" : "reality"
+      },
+      "tag" : "svoboda-3"
+    },
+    {
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "node-msk4.nodegrimbird.top",
+            "port" : 8443,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "",
+                "id" : "2571510c-2f91-49ac-b5f6-8f03893d1c51"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "grpcSettings" : {
+          "authority" : "",
+          "mode" : false,
+          "serviceName" : ""
+        },
+        "network" : "grpc",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "UsIT-zjeviusx9Av1bItm6yZiZCW56J1P1zvoQAOpU0",
+          "serverName" : "iv.kommersant.ru",
+          "shortId" : "0123456789abcdef"
+        },
+        "security" : "reality"
+      },
+      "tag" : "svoboda-4"
+    },
+    {
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "node-msk5.nodegrimbird.top",
+            "port" : 8890,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "",
+                "id" : "2571510c-2f91-49ac-b5f6-8f03893d1c51"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "grpcSettings" : {
+          "authority" : "y360.yandex.ru",
+          "mode" : false,
+          "serviceName" : "media.playback.v1.SessionGateway"
+        },
+        "network" : "grpc",
+        "security" : "tls",
+        "tlsSettings" : {
+          "alpn" : [
+            "h2"
+          ],
+          "enableSessionResumption" : false,
+          "fingerprint" : "qq",
+          "pinnedPeerCertSha256" : "98:AB:C7:5C:85:4C:71:54:19:7C:1D:A8:CC:DF:A5:1B:83:BA:9D:69:2D:61:D3:53:47:F3:F0:F5:63:E0:F3:83",
+          "serverName" : "y360.yandex.ru",
+          "verifyPeerCertByName" : "y360.yandex.ru"
+        }
+      },
+      "tag" : "svoboda-5"
+    },
+    {
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "node-lb5.nodegrimbird.top",
+            "port" : 8443,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "",
+                "id" : "2571510c-2f91-49ac-b5f6-8f03893d1c51"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "finalmask" : {
+          "tcp" : [
+            {
+              "settings" : {
+                "delays" : [
+                  "0"
+                ],
+                "lengths" : [
+                  "1-1"
+                ],
+                "packets" : "tlshello"
+              },
+              "type" : "fragment"
+            }
+          ]
+        },
+        "grpcSettings" : {
+          "authority" : "",
+          "mode" : false,
+          "serviceName" : ""
+        },
+        "network" : "grpc",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "UsIT-zjeviusx9Av1bItm6yZiZCW56J1P1zvoQAOpU0",
+          "serverName" : "adx.x5.ru",
+          "shortId" : "0123456789abcdef"
+        },
+        "security" : "reality"
+      },
+      "tag" : "svoboda-6"
+    },
+    {
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "78.159.245.160",
+            "port" : 443,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "",
+                "id" : "2571510c-2f91-ef08-b5f6-8f03893d1c51"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "network" : "tcp",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "UsIT-zjeviusx9Av1bItm6yZiZCW56J1P1zvoQAOpU0",
+          "serverName" : "max.ru",
+          "shortId" : "0123456789abcdef"
+        },
+        "security" : "reality",
+        "sockopt" : {
+          "happyEyeballs" : {
+            "maxConcurrentTry" : 4,
+            "prioritizeIPv6" : false,
+            "tryDelayMs" : 250
+          },
+          "tcpFastOpen" : false,
+          "tcpKeepAliveIdle" : 30,
+          "tcpKeepAliveInterval" : 10,
+          "tcpNoDelay" : true,
+          "tcpUserTimeout" : 10000
+        },
+        "tcpSettings" : {
+
+        }
+      },
+      "tag" : "yt-wl"
+    },
+    {
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "217.19.122.201",
+            "port" : 443,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "",
+                "id" : "2571510c-2f91-ef08-b5f6-8f03893d1c51"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "network" : "tcp",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "UsIT-zjeviusx9Av1bItm6yZiZCW56J1P1zvoQAOpU0",
+          "serverName" : "max.ru",
+          "shortId" : "0123456789abcdef"
+        },
+        "security" : "reality",
+        "sockopt" : {
+          "happyEyeballs" : {
+            "maxConcurrentTry" : 4,
+            "prioritizeIPv6" : false,
+            "tryDelayMs" : 250
+          },
+          "tcpFastOpen" : false,
+          "tcpKeepAliveIdle" : 30,
+          "tcpKeepAliveInterval" : 10,
+          "tcpNoDelay" : true,
+          "tcpUserTimeout" : 10000
+        },
+        "tcpSettings" : {
+
+        }
+      },
+      "tag" : "yt-wl-2"
+    },
+    {
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "185.141.227.228",
+            "port" : 443,
+            "users" : [
+              {
+                "encryption" : "none",
+                "flow" : "",
+                "id" : "2571510c-2f91-ef08-b5f6-8f03893d1c51"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "network" : "tcp",
+        "realitySettings" : {
+          "fingerprint" : "firefox",
+          "publicKey" : "UsIT-zjeviusx9Av1bItm6yZiZCW56J1P1zvoQAOpU0",
+          "serverName" : "max.ru",
+          "shortId" : "0123456789abcdef"
+        },
+        "security" : "reality",
+        "sockopt" : {
+          "happyEyeballs" : {
+            "maxConcurrentTry" : 4,
+            "prioritizeIPv6" : false,
+            "tryDelayMs" : 250
+          },
+          "tcpFastOpen" : false,
+          "tcpKeepAliveIdle" : 30,
+          "tcpKeepAliveInterval" : 10,
+          "tcpNoDelay" : true,
+          "tcpUserTimeout" : 10000
+        },
+        "tcpSettings" : {
+
+        }
+      },
+      "tag" : "yt-wl-3"
+    },
+    {
+      "mux" : {
+        "concurrency" : 8,
+        "enabled" : true,
+        "xudpConcurrency" : 16,
+        "xudpProxyUDP443" : "reject"
+      },
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "node-nl1.nodegrimbird.top",
+            "port" : 8180,
+            "users" : [
+              {
+                "encryption" : "mlkem768x25519plus.native.1rtt.100-500-2000.90-100-500.80-0-500.NyShHNktkEC1c7dnGXJaT5AHyuSjA-FMC6mzKVpEYuUsrHDNc4FOv_C9ejfKx8iCvciiJpSuo0l2r6NwPFm5XKApJ7G1eYxTQHRbphllbqfH2NBLqmNq_KMV_wzH3kKF-QOdjYnGCCwq4mbKA3INBZiOqiJH6gaafnEPBjc6zaEDz9d19JtrNNpXu5oD4eAW__CCi8y-FuZqRZZgPJmuruZaCaWRZ1Q-OnM_LtLLAxkUigp6ikhsuPkwJbdCqjQ8L-HEmXF5B_ItEmTIrrFNmQlJT-XDAPFnHKS0SmIUbfkKMzdI5-CezjqyBciX2kh0dKkm0OciQSRpa2COYkQQGqOpNzYMNLGiMDqy5vOYy8XH2UihU3F1dPt_X4Z6Wxl5CyJ4DzkQOROxBDJjDMpSyVG11epi-2WTRcJgvTMSxLMH2Pdkv2q8fAMLY3qyCMcJwOhVrxe4i3p3WxHGQdTGMSmnkjuwDQmPBfbDhns2khsReyYnIKCBIvs2QLlt3xoeD-Ve3XmHQFQ89zxfeEa9pFmaavUAG9ZLi7SaedUhvvqvJ-JBcmHAlAQ244cyw0oqyLcCiYhwLUo1TVlU94RlaeAFx1wGzdfB0BajExprzUOPYDNgyri2L0ASvlgCWzhyuGU0MYnBEMjIm0GJi3KNjmMuRMmLb5YmMdc5zLtjvDpbUfVV6rlvm0VqmSEkAeJB42s9W7jPAEGeMYB5RJxnIWAT8NeUQ3o4trCVjeyaR0aD2rEUUOt1a0Uxc1e_c7bLR_PNdoiglDBUgAlqwuFTgEBygVItcBleUGtg8IZfHxQezaAy2mCdrYdhi7hXWseGKoHMjRO1DgxuVGddKFZOyUMqI0kedneZE6jMREFsGDkXJsql4GbLTGodB5zFH3Q6yXwJGPxeC3QNXrRcNmMErddYFcOREtVkBuicjES0hUBjkCy6gWtjA5xDdRo1U0RP1FEHUtuqtckQeTSjbUVxquyiDxZ09nuKZKiSKpbHIXPIf2h0YgSHjFVhx2JwafRkRoiiBuWLXGo2BHcvd-sDpqwyJGRy6KlWQLW084qe9_kKixYld0TA7fLANfDH_AA_7nkxwrKY4vo8kEir5caWuKbETXxb9IaqLRGeJ6FYfFOPbha8UrdUSkwHR7VhOGTFkGuqmtIAPmlXKXxLEvnGgikbC8ObvHeLo6s_MyuFy5ABqvS26Wuwhoxp8IN-OcJHfxKPFUiBE1ltXmjEu2x2A8yjwxQWbAQ-BbFobLI3BQKr3XUGSrtIIoeb-5E7wqFgVLugQIApEIykVMhJaBoN8uiixdi6cBmsyeAc0WITb6Qhg1V5rNl2zjsFZnhpZbdb-qSUhSpzBMbEjehnjaKPqZwyMSi983q1AGWqBOALVxFipAu88Cw5QrY3gUGnwvIsMoPOsneFaKWk8rbEqTMPWbxUI1FfJheWVOfKGNTG7RZThHCZrZCDHVEoJFm6P5dMBhy5VnYbnZU-7mAPxrM1PZE400PNPyEC0cG8FUwGxRqNYPPONqDMNspMQKXO-0ib-R4HE0iGNhUQazJojf_K8EjlaAlPHHmA0S9_tAz83tg",
+                "flow" : "",
+                "id" : "2571510c-2f91-ef08-b5f6-8f03893d1c51"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "httpupgradeSettings" : {
+          "headers" : {
+            "Accept-Language" : "en-US,en;q=0.9",
+            "Cache-Control" : "no-cache",
+            "Origin" : "https:\/\/nl.cloudbird.top",
+            "Pragma" : "no-cache",
+            "User-Agent" : "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/124.0.0.0 Safari\/537.36"
+          },
+          "host" : "nl.cloudbird.top",
+          "path" : "\/upgrade"
+        },
+        "network" : "httpupgrade",
+        "security" : "none"
+      },
+      "tag" : "yt-nl"
+    },
+    {
+      "mux" : {
+        "concurrency" : 8,
+        "enabled" : true,
+        "xudpConcurrency" : 16,
+        "xudpProxyUDP443" : "reject"
+      },
+      "protocol" : "vless",
+      "settings" : {
+        "vnext" : [
+          {
+            "address" : "node-nl11.nodegrimbird.top",
+            "port" : 8180,
+            "users" : [
+              {
+                "encryption" : "mlkem768x25519plus.native.1rtt.100-500-2000.90-100-500.80-0-500.NyShHNktkEC1c7dnGXJaT5AHyuSjA-FMC6mzKVpEYuUsrHDNc4FOv_C9ejfKx8iCvciiJpSuo0l2r6NwPFm5XKApJ7G1eYxTQHRbphllbqfH2NBLqmNq_KMV_wzH3kKF-QOdjYnGCCwq4mbKA3INBZiOqiJH6gaafnEPBjc6zaEDz9d19JtrNNpXu5oD4eAW__CCi8y-FuZqRZZgPJmuruZaCaWRZ1Q-OnM_LtLLAxkUigp6ikhsuPkwJbdCqjQ8L-HEmXF5B_ItEmTIrrFNmQlJT-XDAPFnHKS0SmIUbfkKMzdI5-CezjqyBciX2kh0dKkm0OciQSRpa2COYkQQGqOpNzYMNLGiMDqy5vOYy8XH2UihU3F1dPt_X4Z6Wxl5CyJ4DzkQOROxBDJjDMpSyVG11epi-2WTRcJgvTMSxLMH2Pdkv2q8fAMLY3qyCMcJwOhVrxe4i3p3WxHGQdTGMSmnkjuwDQmPBfbDhns2khsReyYnIKCBIvs2QLlt3xoeD-Ve3XmHQFQ89zxfeEa9pFmaavUAG9ZLi7SaedUhvvqvJ-JBcmHAlAQ244cyw0oqyLcCiYhwLUo1TVlU94RlaeAFx1wGzdfB0BajExprzUOPYDNgyri2L0ASvlgCWzhyuGU0MYnBEMjIm0GJi3KNjmMuRMmLb5YmMdc5zLtjvDpbUfVV6rlvm0VqmSEkAeJB42s9W7jPAEGeMYB5RJxnIWAT8NeUQ3o4trCVjeyaR0aD2rEUUOt1a0Uxc1e_c7bLR_PNdoiglDBUgAlqwuFTgEBygVItcBleUGtg8IZfHxQezaAy2mCdrYdhi7hXWseGKoHMjRO1DgxuVGddKFZOyUMqI0kedneZE6jMREFsGDkXJsql4GbLTGodB5zFH3Q6yXwJGPxeC3QNXrRcNmMErddYFcOREtVkBuicjES0hUBjkCy6gWtjA5xDdRo1U0RP1FEHUtuqtckQeTSjbUVxquyiDxZ09nuKZKiSKpbHIXPIf2h0YgSHjFVhx2JwafRkRoiiBuWLXGo2BHcvd-sDpqwyJGRy6KlWQLW084qe9_kKixYld0TA7fLANfDH_AA_7nkxwrKY4vo8kEir5caWuKbETXxb9IaqLRGeJ6FYfFOPbha8UrdUSkwHR7VhOGTFkGuqmtIAPmlXKXxLEvnGgikbC8ObvHeLo6s_MyuFy5ABqvS26Wuwhoxp8IN-OcJHfxKPFUiBE1ltXmjEu2x2A8yjwxQWbAQ-BbFobLI3BQKr3XUGSrtIIoeb-5E7wqFgVLugQIApEIykVMhJaBoN8uiixdi6cBmsyeAc0WITb6Qhg1V5rNl2zjsFZnhpZbdb-qSUhSpzBMbEjehnjaKPqZwyMSi983q1AGWqBOALVxFipAu88Cw5QrY3gUGnwvIsMoPOsneFaKWk8rbEqTMPWbxUI1FfJheWVOfKGNTG7RZThHCZrZCDHVEoJFm6P5dMBhy5VnYbnZU-7mAPxrM1PZE400PNPyEC0cG8FUwGxRqNYPPONqDMNspMQKXO-0ib-R4HE0iGNhUQazJojf_K8EjlaAlPHHmA0S9_tAz83tg",
+                "flow" : "",
+                "id" : "2571510c-2f91-ef08-b5f6-8f03893d1c51"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings" : {
+        "httpupgradeSettings" : {
+          "headers" : {
+            "Accept-Language" : "en-US,en;q=0.9",
+            "Cache-Control" : "no-cache",
+            "Origin" : "https:\/\/nl.cloudbird.top",
+            "Pragma" : "no-cache",
+            "User-Agent" : "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/124.0.0.0 Safari\/537.36"
+          },
+          "host" : "nl.cloudbird.top",
+          "path" : "\/upgrade"
+        },
+        "network" : "httpupgrade",
+        "security" : "none"
+      },
+      "tag" : "yt-nl-2"
+    },
+    {
+      "protocol" : "freedom",
+      "settings" : {
+        "domainStrategy" : "UseIPv4"
+      },
+      "streamSettings" : {
+        "sockopt" : {
+          "tcpKeepAliveIdle" : 60,
+          "tcpKeepAliveInterval" : 15,
+          "tcpNoDelay" : true
+        }
+      },
+      "tag" : "direct"
+    },
+    {
+      "protocol" : "loopback",
+      "settings" : {
+        "inboundTag" : "balancer-loop-in"
+      },
+      "tag" : "balancer-loop-out"
+    },
+    {
+      "protocol" : "blackhole",
+      "tag" : "block"
+    },
+    {
+      "protocol" : "loopback",
+      "settings" : {
+        "inboundTag" : "yt-fallback-in"
+      },
+      "tag" : "yt-nl-fallback"
+    }
+  ],
+  "policy" : {
+    "levels" : {
+      "0" : {
+        "bufferSize" : 64,
+        "connIdle" : 600,
+        "downlinkOnly" : 1,
+        "handshake" : 4,
+        "uplinkOnly" : 1
+      }
+    }
+  },
+  "remarks" : "⚪️ Svoboda-Auto",
+  "routing" : {
+    "balancers" : [
+      {
+        "fallbackTag" : "balancer-loop-out",
+        "selector" : [
+          "russia"
+        ],
+        "strategy" : {
+          "type" : "leastPing"
+        },
+        "tag" : "russia-balancer"
+      },
+      {
+        "fallbackTag" : "balancer-loop-out",
+        "selector" : [
+          "nl"
+        ],
+        "strategy" : {
+          "type" : "leastPing"
+        },
+        "tag" : "general-balancer"
+      },
+      {
+        "fallbackTag" : "proxy",
+        "selector" : [
+          "svoboda"
+        ],
+        "strategy" : {
+          "type" : "leastPing"
+        },
+        "tag" : "svoboda-balancer"
+      },
+      {
+        "fallbackTag" : "yt-wl",
+        "selector" : [
+          "yt-wl"
+        ],
+        "strategy" : {
+          "type" : "leastPing"
+        },
+        "tag" : "yt-wl-balancer"
+      },
+      {
+        "fallbackTag" : "yt-nl-fallback",
+        "selector" : [
+          "yt-nl"
+        ],
+        "strategy" : {
+          "type" : "leastPing"
+        },
+        "tag" : "yt-nl-balancer"
+      }
+    ],
+    "domainMatcher" : "hybrid",
+    "domainStrategy" : "IPIfNonMatch",
+    "rules" : [
+      {
+        "balancerTag" : "yt-wl-balancer",
+        "inboundTag" : [
+          "yt-fallback-in"
+        ],
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "yt-nl-balancer",
+        "domain" : [
+          "geosite:youtube",
+          "domain:youtube.com",
+          "domain:youtu.be",
+          "domain:youtube-nocookie.com",
+          "domain:googlevideo.com",
+          "domain:ytimg.com",
+          "full:youtubei.googleapis.com",
+          "full:youtube.googleapis.com",
+          "full:video.google.com"
+        ],
+        "ruleTag" : "grim-youtube-only",
+        "type" : "field"
+      },
+      {
+        "domain" : [
+          "full:ru.scheck.ing"
+        ],
+        "outboundTag" : "direct",
+        "ruleTag" : "scheck-main:ru-direct",
+        "type" : "field"
+      },
+      {
+        "domain" : [
+          "full:cc.scheck.ing"
+        ],
+        "outboundTag" : "proxy",
+        "ruleTag" : "scheck-cc:selected-node",
+        "type" : "field"
+      },
+      {
+        "domain" : [
+          "full:gm.scheck.ing"
+        ],
+        "outboundTag" : "proxy",
+        "ruleTag" : "scheck-main:gemini-proxy",
+        "type" : "field"
+      },
+      {
+        "domain" : [
+          "domain:scheck.ing"
+        ],
+        "outboundTag" : "proxy",
+        "ruleTag" : "scheck-main:proxy",
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "svoboda-balancer",
+        "domain" : [
+          "full:gm.scheck.ing",
+          "full:ru.scheck.ing"
+        ],
+        "inboundTag" : [
+          "balancer-loop-in"
+        ],
+        "ruleTag" : "scheck-priority:0",
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "russia-balancer",
+        "domain" : [
+          "full:ru.scheck.ing"
+        ],
+        "ruleTag" : "scheck-priority:2",
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "general-balancer",
+        "domain" : [
+          "full:gm.scheck.ing",
+          "full:ru.scheck.ing"
+        ],
+        "inboundTag" : [
+          "socks",
+          "http"
+        ],
+        "network" : "tcp,udp",
+        "ruleTag" : "scheck-priority:3",
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "general-balancer",
+        "domain" : [
+          "full:gm.scheck.ing"
+        ],
+        "ruleTag" : "scheck-priority:4",
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "general-balancer",
+        "domain" : [
+          "full:gm.scheck.ing",
+          "full:ru.scheck.ing"
+        ],
+        "network" : "tcp,udp",
+        "ruleTag" : "scheck-priority:5",
+        "type" : "field"
+      },
+      {
+        "domain" : [
+          "full:s.crowfall.top",
+          "full:mygrim.top"
+        ],
+        "outboundTag" : "direct",
+        "ruleTag" : "svc-domains-direct",
+        "type" : "field"
+      },
+      {
+        "domain" : [
+          "domain:dns.google",
+          "domain:cloudflare-dns.com",
+          "domain:common.dot.dns.yandex.net"
+        ],
+        "outboundTag" : "direct",
+        "type" : "field"
+      },
+      {
+        "outboundTag" : "direct",
+        "protocol" : [
+          "bittorrent"
+        ],
+        "type" : "field"
+      },
+      {
+        "domain" : [
+          "domain:grimbird.top",
+          "domain:mygrim.top",
+          "domain:grimbirdhub.top"
+        ],
+        "outboundTag" : "direct",
+        "type" : "field"
+      },
+      {
+        "ip" : [
+          "geoip:private"
+        ],
+        "outboundTag" : "direct",
+        "type" : "field"
+      },
+      {
+        "domain" : [
+          "geosite:ok",
+          "geosite:vk",
+          "geosite:yandex",
+          "domain:rtbcdn.ru",
+          "domain:rutube.ru",
+          "domain:rutubelist.ru",
+          "geosite:wildberries",
+          "geosite:ozon",
+          "geosite:category-ru-whitelist"
+        ],
+        "outboundTag" : "direct",
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "svoboda-balancer",
+        "inboundTag" : [
+          "balancer-loop-in"
+        ],
+        "type" : "field"
+      },
+      {
+        "domain" : [
+          "domain:instagram.com",
+          "domain:cdninstagram.com",
+          "domain:facebook.com",
+          "domain:fbcdn.net",
+          "domain:whatsapp.com",
+          "domain:whatsapp.net",
+          "domain:threads.net",
+          "domain:threads.com",
+          "domain:meta.com"
+        ],
+        "network" : "udp",
+        "outboundTag" : "block",
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "general-balancer",
+        "domain" : [
+          "domain:t.me",
+          "domain:telegram.org",
+          "domain:telegram.me",
+          "domain:telegram-cdn.org",
+          "domain:telegra.ph",
+          "domain:cdn-telegram.org",
+          "domain:tg.dev"
+        ],
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "general-balancer",
+        "ip" : [
+          "91.108.4.0\/22",
+          "91.108.8.0\/22",
+          "91.108.12.0\/22",
+          "91.108.16.0\/22",
+          "91.108.20.0\/22",
+          "91.108.56.0\/22",
+          "95.161.64.0\/20",
+          "149.154.160.0\/20",
+          "185.76.151.0\/24"
+        ],
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "general-balancer",
+        "domain" : [
+          "domain:whatsapp.net",
+          "domain:whatsapp.com",
+          "domain:fbcdn.net",
+          "domain:facebook.com",
+          "domain:instagram.com",
+          "domain:cdninstagram.com",
+          "domain:threads.net",
+          "domain:threads.com",
+          "domain:meta.com"
+        ],
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "russia-balancer",
+        "domain" : [
+          "full:ru.scheck.ing"
+        ],
+        "ruleTag" : "scheck-ru-alias",
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "russia-balancer",
+        "ip" : [
+          "geoip:ru"
+        ],
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "general-balancer",
+        "inboundTag" : [
+          "socks",
+          "http"
+        ],
+        "network" : "tcp,udp",
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "general-balancer",
+        "domain" : [
+          "full:gm.scheck.ing"
+        ],
+        "ruleTag" : "scheck-default-egress",
+        "type" : "field"
+      },
+      {
+        "balancerTag" : "general-balancer",
+        "network" : "tcp,udp",
+        "type" : "field"
+      }
+    ]
+  }
+}
