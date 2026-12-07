@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blush VPN — Locations</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.server {
+  background:white;
+  border-radius:20px;
+  padding:18px;
+  margin:12px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 5px 20px #dca4bd15;
+}
+.server small {
+  display:block;
+  color:#b995a5;
+  margin-top:5px;
+}
+.server button {
+  background:#fae5ee;
+  color:#b65f85;
+  border:0;
+  border-radius:12px;
+  padding:10px 15px;
+}
+</style>
+</head>
+<body>
+<main class="app">
+<header>
+  <div>
+    <div class="logo">blush <span>VPN.</span></div>
+    <div class="subtitle">SERVER LOCATIONS</div>
+  </div>
+  <div class="bow">🎀</div>
+</header>
+
+<h2>Choose your location</h2>
+<p>Find your preferred virtual location</p>
+
+<div id="servers"></div>
+
+<footer>blush VPN · All rights reserved</footer>
+</main>
+
+<script>
+fetch("./servers.json")
+.then(response => response.json())
+.then(data => {
+  const container = document.getElementById("servers");
+
+  data.servers.forEach(server => {
+    const item = document.createElement("div");
+    item.className = "server";
+
+    const info = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = server.flag + " " + server.country;
+
+    const details = document.createElement("small");
+    details.textContent =
+      server.city + " · " +
+      (server.status === "active" ? "Available" : "Coming soon");
+
+    info.append(title, details);
+
+    const button = document.createElement("button");
+    button.textContent = "Select";
+
+    button.disabled = server.status !== "active";
+    button.addEventListener("click", () => {
+      localStorage.setItem("blush-server", server.id);
+      location.href = "index.html";
+    });
+
+    item.append(info, button);
+    container.appendChild(item);
+  });
+})
+.catch(() => {
+  document.getElementById("servers").textContent =
+    "Unable to load locations.";
+});
+</script>
+</body>
+</html>
