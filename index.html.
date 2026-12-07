@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><link rel="stylesheet" href="style.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>blush VPN</title>
@@ -153,9 +153,7 @@ footer {
         <option>🇬🇧 United Kingdom</option>
         <option>🇯🇵 Japan</option>
       </select>
-    </div>
-
-    <button class="connect" onclick="demo()">
+="connect" onclick="demo()">
       EXPLORE APP
     </button>
   </main>
@@ -164,7 +162,7 @@ footer {
     blush VPN · Made with ♡<br>
     Demo interface — no VPN connection
   </footer>
-</div>
+<script src="app.js"></script></div>
 
 <script>
 function demo() {
@@ -175,5 +173,5 @@ function demo() {
     "Selected location: " + country;
 }
 </script>
-</body>
+<script src="app.js"></script></body>
 </html>
